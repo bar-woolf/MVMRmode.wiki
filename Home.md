@@ -14,7 +14,7 @@ TBA
 
 if (!require("MendelianRandomization")) install.packages("MendelianRandomization", repos = "https://cloud.r-project.org/")
 
-# if (!require("quantreg")) install.packages("quantreg", repos = "https://cloud.r-project.org/")
+#if (!require("quantreg")) install.packages("quantreg", repos = "https://cloud.r-project.org/")
 
 install.packages("devtools")
 
@@ -104,9 +104,9 @@ mv_mrmode<-function(Bout, Bexp, SEout, SEexp, Psi=0, CIMin = NA, CIMax = NA, CIS
 
     #}else if(residual=="Median"){
 
-    #  e1<-as.numeric( summary( quantreg::rq(Bexp1~Bexp2-1,weights = 1/SEout^2))$residuals)
+    #e1<-as.numeric( summary( quantreg::rq(Bexp1~Bexp2-1,weights = 1/SEout^2))$residuals)
 
-    #  o1<- as.numeric(  summary(quantreg::rq(Bout~Bexp2-1,weights = 1/SEout^2))$residuals)
+    #o1<- as.numeric(  summary(quantreg::rq(Bout~Bexp2-1,weights = 1/SEout^2))$residuals)
 
     }else {return(warnings("residual must be set to: IVW, Egger, Robust"))} #, or Median
     
