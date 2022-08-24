@@ -77,7 +77,7 @@ Iterations: the number of iterations to use for the SE of the MBE}
 ## Source code 
 
 
-mv_mrmode<-function(Bout, Bexp, SEout, SEexp, Psi=0, CIMin = NA, CIMax = NA, CIStep = 0.001, alpha = 0.05, residual="IVW",Mode="CM",weighting = "weighted",stderror = "simple",phi = 1,distribution = "normal",iterations = 10000) { 
+  mv_mrmode<-function(Bout, Bexp, SEout, SEexp, Psi=0, CIMin = NA, CIMax = NA, CIStep = 0.001, alpha = 0.05, residual="IVW",Mode="CM",weighting = "weighted",stderror = "simple",phi = 1,distribution = "normal",iterations = 10000) { 
   
 
   #Function to run CM using residuals for two exposure 
@@ -137,7 +137,7 @@ alpha = alpha)
 
       out<-MendelianRandomization::mr_mbe(MendelianRandomization::mr_input(bx = Bexp, bxse = 
 
-SEexp, by = Bout,byse = SEout),  weighting = weighting, stderror = stderror,  phi = phi, seed = 
+  SEexp, by = Bout,byse = SEout),  weighting = weighting, stderror = stderror,  phi = phi, seed = 
 314159265, iterations = iterations, distribution = distribution,  alpha = alpha)
 
     } else {warnings("Mode must take the value of CM or MBE")}
