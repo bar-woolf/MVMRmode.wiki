@@ -82,109 +82,109 @@ Iterations: the number of iterations to use for the SE of the MBE}
 
   #Function to run CM using residuals for two exposure 
 
-  bvmodeR<-function(Bout, Bexp1, Bexp2, SEout, SEexp1, SEexp2,residual){
+bvmodeR<-function(Bout, Bexp1, Bexp2, SEout, SEexp1, SEexp2,residual){
 
-    if (residual=="IVW"){
+if (residual=="IVW"){
 
-      e1<- summary( lm(Bexp1~Bexp2+0,weights = 1/SEout^2))$res
+e1<- summary( lm(Bexp1~Bexp2+0,weights = 1/SEout^2))$res
 
-      o1<-  summary(lm(Bout~Bexp2+0,weights = 1/SEout^2))$res 
+o1<-  summary(lm(Bout~Bexp2+0,weights = 1/SEout^2))$res 
 
-    }else if(residual=="Egger"){
+}else if(residual=="Egger"){
 
-      e1<- summary( lm(Bexp1~Bexp2,weights = 1/SEout^2))$res
+e1<- summary( lm(Bexp1~Bexp2,weights = 1/SEout^2))$res
 
-      o1<-  summary(lm(Bout~Bexp2,weights = 1/SEout^2))$res 
+o1<-  summary(lm(Bout~Bexp2,weights = 1/SEout^2))$res 
 
-    }else if(residual=="Robust"){
+}else if(residual=="Robust"){
 
-      e1<- summary( robustbase::lmrob(Bexp1~Bexp2-1,weights = 1/SEout^2,k.max=500, maxit.scale = 500))$res  
+e1<- summary( robustbase::lmrob(Bexp1~Bexp2-1,weights = 1/SEout^2,k.max=500, maxit.scale = 500))$res  
 
-      o1<- summary(robustbase::lmrob(Bout~Bexp2-1,weights = 1/SEout^2,k.max=500, maxit.scale = 500))$res 
+o1<- summary(robustbase::lmrob(Bout~Bexp2-1,weights = 1/SEout^2,k.max=500, maxit.scale = 500))$res 
 
-    #}else if(residual=="Median"){
+#}else if(residual=="Median"){
 
-    #e1<-as.numeric( summary( quantreg::rq(Bexp1~Bexp2-1,weights = 1/SEout^2))$residuals)
+#e1<-as.numeric( summary( quantreg::rq(Bexp1~Bexp2-1,weights = 1/SEout^2))$residuals)
 
-    #o1<- as.numeric(  summary(quantreg::rq(Bout~Bexp2-1,weights = 1/SEout^2))$residuals)
+#o1<- as.numeric(  summary(quantreg::rq(Bout~Bexp2-1,weights = 1/SEout^2))$residuals)
 
-    }else {return(warnings("residual must be set to: IVW, Egger, Robust"))} #, or Median
+}else {return(warnings("residual must be set to: IVW, Egger, Robust"))} #, or Median
     
 
-    if (Mode == "CM"){
+if (Mode == "CM"){
 
-      out<-MendelianRandomization::mr_conmix(MendelianRandomization::mr_input(bx = e1, bxse = SEexp1, by = o1,byse = SEout/SEout), psi = Psi, CIMin = CIMin, CIMax = CIMax, CIStep = CIStep, alpha = alpha)
+out<-MendelianRandomization::mr_conmix(MendelianRandomization::mr_input(bx = e1, bxse = SEexp1, by = o1,byse = SEout/SEout), psi = Psi, CIMin = CIMin, CIMax = CIMax, CIStep = CIStep, alpha = alpha)
 
-    } else if (Mode == "MBE"){
+} else if (Mode == "MBE"){
 
-      out<-MendelianRandomization::mr_mbe(MendelianRandomization::mr_input(bx = e1, bxse = SEexp1, by = o1,byse = SEout/SEout),  weighting = weighting, stderror = stderror,  phi = phi, seed = 314159265, iterations = iterations, distribution = distribution,  alpha = alpha)
+out<-MendelianRandomization::mr_mbe(MendelianRandomization::mr_input(bx = e1, bxse = SEexp1, by = o1,byse = SEout/SEout),  weighting = weighting, stderror = stderror,  phi = phi, seed = 314159265, iterations = iterations, distribution = distribution,  alpha = alpha)
 
-    } else {return(warnings("Mode must take the value of CM or MBE"))}
+} else {return(warnings("Mode must take the value of CM or MBE"))}
     
-    return(out)}
+return(out)}
   
-  #code for running if there is only one exposure 
+#code for running if there is only one exposure 
 
-  if (length(Bout)==length(Bexp)){
+if (length(Bout)==length(Bexp)){
 
-    if (Mode == "CM"){
+if (Mode == "CM"){
 
-      out_t<-MendelianRandomization::mr_conmix(MendelianRandomization::mr_input(bx = Bexp, 
+out_t<-MendelianRandomization::mr_conmix(MendelianRandomization::mr_input(bx = Bexp, 
 bxse = SEexp, by = Bout,byse = SEout), psi = Psi, CIMin = CIMin, CIMax = CIMax, CIStep = CIStep, 
 alpha = alpha)
 
-    } else if (Mode == "MBE"){
+} else if (Mode == "MBE"){
 
-      out<-MendelianRandomization::mr_mbe(MendelianRandomization::mr_input(bx = Bexp, bxse = 
+out<-MendelianRandomization::mr_mbe(MendelianRandomization::mr_input(bx = Bexp, bxse = 
 
-  SEexp, by = Bout,byse = SEout),  weighting = weighting, stderror = stderror,  phi = phi, seed = 
+SEexp, by = Bout,byse = SEout),  weighting = weighting, stderror = stderror,  phi = phi, seed = 
 314159265, iterations = iterations, distribution = distribution,  alpha = alpha)
 
-    } else {warnings("Mode must take the value of CM or MBE")}
+} else {warnings("Mode must take the value of CM or MBE")}
     
     
     
 
-    #code for running mode function with two or more exposures  
+#code for running mode function with two or more exposures  
 
   }else{ 
 
-    Exposure<-1:ncol(Bexp)
+Exposure<-1:ncol(Bexp)
 
-    out_t<-data.frame(Exposure)    
+out_t<-data.frame(Exposure)    
 
-    for (i in 1:ncol(Bexp)){
+for (i in 1:ncol(Bexp)){
 
-      mr1<-bvmodeR(Bout,Bexp1=Bexp[,i],Bexp2=Bexp[,-i],SEout,SEexp1=SEexp[,i],SEexp2=SEexp[,-
+mr1<-bvmodeR(Bout,Bexp1=Bexp[,i],Bexp2=Bexp[,-i],SEout,SEexp1=SEexp[,i],SEexp2=SEexp[,-
 i],residual=residual )
 
-      out_t$Estimate[out_t$Exposure==i]<-mr1$Estimate
+out_t$Estimate[out_t$Exposure==i]<-mr1$Estimate
 
-      if (Mode == "CM"){
+if (Mode == "CM"){
 
-        out_t$CILower[out_t$Exposure==i]<-min(mr1$CILower)
+out_t$CILower[out_t$Exposure==i]<-min(mr1$CILower)
 
-        out_t$CIUpper[out_t$Exposure==i]<-max(mr1$CIUpper )
+out_t$CIUpper[out_t$Exposure==i]<-max(mr1$CIUpper )
 
-      } else if (Mode == "MBE"){
+} else if (Mode == "MBE"){
 
-        out_t$StdError[out_t$Exposure==i]<-mr1$StdError
+out_t$StdError[out_t$Exposure==i]<-mr1$StdError
 
-        out_t$CILower[out_t$Exposure==i]<-mr1$CILower
+out_t$CILower[out_t$Exposure==i]<-mr1$CILower
 
-        out_t$CIUpper[out_t$Exposure==i]<-mr1$CIUpper
+out_t$CIUpper[out_t$Exposure==i]<-mr1$CIUpper
 
-      }
+}
 
-      out_t$Pvalue[out_t$Exposure==i]<-mr1$Pvalue
+out_t$Pvalue[out_t$Exposure==i]<-mr1$Pvalue
 
-      if (Mode == "CM"){
+if (Mode == "CM"){
 
-        out_t$NvalidSNPs[out_t$Exposure==i]<-length(mr1$Valid)
+out_t$NvalidSNPs[out_t$Exposure==i]<-length(mr1$Valid)
 
-        out_t$Nrange[out_t$Exposure==i]<-length(mr1$CIUpper)}}}
+out_t$Nrange[out_t$Exposure==i]<-length(mr1$CIUpper)}}}
   
-  return(out_t)     }
+return(out_t)     }
 
 
 
