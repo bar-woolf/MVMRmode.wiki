@@ -6,7 +6,10 @@ This package implements a plurality valid sensitivity analysis for multivariable
 
 ## Citation 
 
-TBA
+
+MVMRmode: Introducing an R package for plurality valid estimators for multivariable Mendelian randomisation
+Benjamin Woolf, Dipender Gill, Andrew Grant, Stephen Burgess
+medRxiv 2023.01.09.23284345; doi: https://doi.org/10.1101/2023.01.09.23284345
 
 ## Installation  
 
